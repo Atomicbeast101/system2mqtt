@@ -46,13 +46,14 @@ def main():
 
     # Register sensors
     logger.info(f'Registering sensors...')
-    device = DeviceInfo(name=f'{config.APP_NAME}-{config.SERVER_NAME}', identifiers=f'{config.APP_NAME.lower()}_{config.SERVER_NAME.lower().replace("-", "_")}')
+    device_id = f'{config.APP_NAME.lower()}_{config.SERVER_NAME.lower().replace("-", "_")}'
+    device = DeviceInfo(name=f'{config.APP_NAME}-{config.SERVER_NAME}', identifiers=device_id)
     for sensor in SENSORS:
         for data in SENSORS[sensor]['source']():
             for name in data:
                 sensor_entity = SensorInfo(
                     name=data[name]['name'],
-                    unique_id=data[name]['id'],
+                    unique_id=f'{device_id}_{data[name]["id"]}',
                     device_class=data[name]['class'],
                     unit_of_measurement=data[name]['unit'],
                     device=device
